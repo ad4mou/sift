@@ -1,0 +1,6 @@
+.build/
+build/
+.swiftpm/
+*.xcodeproj/
+design/
+scripts/local.env
