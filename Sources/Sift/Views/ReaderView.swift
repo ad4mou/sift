@@ -16,8 +16,12 @@ struct MessageWebView: NSViewRepresentable {
         let config = WKWebViewConfiguration()
         config.defaultWebpagePreferences.allowsContentJavaScript = false
         config.websiteDataStore = .nonPersistent()
-        let view = WKWebView(frame: .zero, configuration: config)
+        let view = PassthroughWebView(frame: .zero, configuration: config)
         view.navigationDelegate = context.coordinator
+        view.onWidthChange = { [weak view, weak coordinator = context.coordinator] in
+            guard let view else { return }
+            coordinator?.measure(view)
+        }
         view.setValue(false, forKey: "drawsBackground")
         return view
     }
@@ -69,13 +73,62 @@ struct MessageWebView: NSViewRepresentable {
             return action.request.url?.scheme == "about" || action.navigationType == .other ? .allow : .cancel
         }
 
-        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-            webView.evaluateJavaScript("document.documentElement.scrollHeight") { [weak self] value, _ in
-                // JavaScript is off for the email, but evaluateJavaScript from the app still works.
-                if let h = value as? CGFloat { DispatchQueue.main.async { self?.parent.height = max(h, 60) } }
+        /// Slow images hold back `didFinish`: size the text without waiting for them.
+        func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+            for delay in [0.1, 0.6, 2] {
+                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self, weak webView] in
+                    if let webView { self?.measure(webView) }
+                }
+            }
+        }
+
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { measure(webView) }
+
+        /// Makes the view as tall as its email, so the conversation does all the
+        /// vertical scrolling. The body is measured, not the document: the
+        /// document is never shorter than the view, so it could only grow.
+        func measure(_ webView: WKWebView) {
+            // JavaScript is off for the email, but evaluateJavaScript from the app still works.
+            webView.evaluateJavaScript("Math.max(document.body.scrollHeight, document.body.offsetHeight)") { [weak self] value, _ in
+                guard let self, let h = (value as? NSNumber)?.doubleValue else { return }
+                let height = max(CGFloat(h), 60)
+                if abs(height - self.parent.height) > 1 { self.parent.height = height }
             }
         }
     }
+}
+
+/// A web view that leaves vertical scrolling to the conversation around it.
+/// A plain WKWebView swallows every scroll event, even with nothing to scroll.
+/// Sideways scrolling stays here, for emails wider than the reader.
+final class PassthroughWebView: WKWebView {
+    var onWidthChange: (() -> Void)?
+    private var sideways = false
+    private var axisChosen = false
+    private var measuredWidth: CGFloat = 0
+
+    override func scrollWheel(with event: NSEvent) {
+        // A trackpad gesture keeps the direction it started with, momentum included.
+        let isGesture = !event.phase.isEmpty || !event.momentumPhase.isEmpty
+        if !isGesture || event.phase.contains(.began) || event.phase.contains(.mayBegin) { axisChosen = false }
+        if !axisChosen {
+            let dx = abs(event.scrollingDeltaX), dy = abs(event.scrollingDeltaY)
+            sideways = dx > dy
+            axisChosen = dx + dy > 0
+        }
+        if sideways { super.scrollWheel(with: event) } else { nextResponder?.scrollWheel(with: event) }
+    }
+
+    override func setFrameSize(_ newSize: NSSize) {
+        super.setFrameSize(newSize)
+        guard newSize.width != measuredWidth else { return }
+        measuredWidth = newSize.width
+        // Text rewraps a moment after the resize.
+        NSObject.cancelPreviousPerformRequests(withTarget: self, selector: #selector(widthChanged), object: nil)
+        perform(#selector(widthChanged), with: nil, afterDelay: 0.15)
+    }
+
+    @objc private func widthChanged() { onWidthChange?() }
 }
 
 /// A whole conversation: Claude's take on the latest message, then the thread
@@ -129,11 +182,33 @@ struct ReaderView: View {
                 // Bubbles change height once their text loads: land on the newest again.
                 .onChange(of: bodies.count) { if bodies.count == thread.count { scrollToStart(proxy) } }
                 .onChange(of: style) { scrollToStart(proxy) }
+                .onChange(of: model.composer.isOpen(for: thread)) { if model.composer.isOpen(for: thread) { scrollToStart(proxy) } }
                 .onChange(of: scrollTarget) {
                     guard let id = scrollTarget else { return }
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { withAnimation { proxy.scrollTo(id, anchor: .top) } }
                     scrollTarget = nil
                 }
+            }
+            if model.composer.isOpen(for: thread) {
+                ComposerView(model: model)
+                    .frame(maxWidth: 860).padding(.horizontal, 16).padding(.bottom, 14)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            } else {
+                ReplyBar(model: model, message: message)
+            }
+        }
+        .animation(.easeOut(duration: 0.15), value: model.composer.isOpen(for: thread))
+        // What you just sent joins the conversation once Mail has filed it.
+        .task(id: model.composer.sentCount) {
+            guard model.composer.sentCount > 0 else { return }
+            for delay in [1.0, 3, 8, 15] {
+                try? await Task.sleep(for: .seconds(delay))
+                guard !Task.isCancelled else { return }
+                let list = await model.loadThread(message)
+                let new = list.filter { m in !thread.contains { $0.rowID == m.rowID } }
+                guard !new.isEmpty else { continue }
+                await loadBodies(new)
+                thread = list
             }
         }
         .task(id: message.rowID) {

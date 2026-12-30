@@ -6,7 +6,7 @@ enum Unsubscribe {
     /// senders to support it, so it works for most legitimate newsletters.
     /// (Mail.app's Unsubscribe usually sends an email instead, which often goes nowhere.)
     static func oneClick(_ plan: UnsubscribePlan) async -> Bool {
-        guard let url = plan.oneClick else { return false }
+        guard !Demo.isOn, let url = plan.oneClick else { return false }
         var req = URLRequest(url: url, timeoutInterval: 20)
         req.httpMethod = "POST"
         req.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")

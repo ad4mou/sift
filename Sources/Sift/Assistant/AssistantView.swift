@@ -73,7 +73,7 @@ struct AssistantView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Claude searches all your mail, every account and year, and reads only what it needs. Ask for a list and it opens it as a page.")
                 .font(.callout).foregroundStyle(.secondary)
-            ForEach(["What was my exam ranking?", "When is my next exam?", "List every reply I got to my internship applications"], id: \.self) { q in
+            ForEach(["When is my next flight?", "Who is waiting for an answer from me?", "List every receipt from the last month"], id: \.self) { q in
                 Button {
                     model.assistant.draft = q
                     send()

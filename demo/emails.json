@@ -1,0 +1,1166 @@
+{
+ "accounts": [
+  {
+   "id": "personal",
+   "name": "Personal",
+   "email": "adam@adamsmail.me"
+  },
+  {
+   "id": "studio",
+   "name": "Studio",
+   "email": "adam@paperplane.studio"
+  },
+  {
+   "id": "uni",
+   "name": "University",
+   "email": "adam@westbrook-uni.edu"
+  },
+  {
+   "id": "icloud",
+   "name": "iCloud",
+   "email": "adam@adamscloud.me"
+  }
+ ],
+ "mail": [
+  {
+   "account": "studio",
+   "subject": "Solberg website launch",
+   "ago": 4440,
+   "from": "Maya Lindqvist <maya@solbergcoffee.co>",
+   "read": true,
+   "text": "Hi Adam,\n\nThe team loved the new homepage. Really great work on the animations.\n\nBefore we go live, could you look at the mobile menu? It overlaps the logo on smaller phones.\n\nMaya",
+   "category": "work",
+   "summary": "Loves the homepage, but the mobile menu overlaps the logo on small phones.",
+   "why": "Client you're working with",
+   "important": true,
+   "thread": 1
+  },
+  {
+   "account": "studio",
+   "subject": "Re: Solberg website launch",
+   "ago": 4320,
+   "text": "Hi Maya,\n\nSo glad they like it! I'll fix the menu today and send you a new preview link.\n\nAdam",
+   "thread": 1,
+   "to": "Maya Lindqvist <maya@solbergcoffee.co>"
+  },
+  {
+   "account": "studio",
+   "subject": "Re: Solberg website launch",
+   "ago": 2880,
+   "text": "Menu is fixed, and I made the checkout button bigger on mobile while I was there.\n\nAdam",
+   "thread": 1,
+   "to": "Maya Lindqvist <maya@solbergcoffee.co>"
+  },
+  {
+   "account": "studio",
+   "subject": "Re: Solberg website launch",
+   "ago": 1620,
+   "from": "Maya Lindqvist <maya@solbergcoffee.co>",
+   "read": true,
+   "text": "Perfect, that looks so much better!\n\nOne more thing: can we move the launch to Thursday at 10:00? Our newsletter goes out right after.\n\nMaya",
+   "category": "work",
+   "summary": "Asks to move the launch to Thursday 10:00, right before their newsletter.",
+   "why": "Client you're working with",
+   "important": true,
+   "thread": 1
+  },
+  {
+   "account": "studio",
+   "subject": "Re: Solberg website launch",
+   "ago": 38,
+   "from": "Maya Lindqvist <maya@solbergcoffee.co>",
+   "read": false,
+   "text": "Hi Adam,\n\nJust checking that Thursday at 10:00 works for you. I need to confirm the newsletter with our printers before the end of the day.\n\nAlso, the invoice is approved, you should see it land this week.\n\nThank you!\nMaya",
+   "category": "work",
+   "summary": "Needs you to confirm the Thursday 10:00 launch today. Your invoice is approved.",
+   "why": "Waiting for your answer today",
+   "important": true,
+   "thread": 1
+  },
+  {
+   "account": "personal",
+   "subject": "Your application: Product Engineering Intern",
+   "ago": 8640,
+   "from": "Daniel Okafor <daniel.okafor@haldenrobotics.com>",
+   "read": true,
+   "text": "Hi Adam,\n\nThanks for applying to Halden Robotics. We really enjoyed your portfolio, especially the gesture-controlled lamp.\n\nWould you have 45 minutes this week for a first call?\n\nBest,\nDaniel",
+   "category": "work",
+   "summary": "Liked your portfolio and wants a 45 minute first call.",
+   "why": "Reply to your application",
+   "important": true,
+   "thread": 2
+  },
+  {
+   "account": "personal",
+   "subject": "Re: Your application: Product Engineering Intern",
+   "ago": 8460,
+   "text": "Hi Daniel,\n\nThat's great news, thank you! I'm free Tuesday or Wednesday afternoon.\n\nBest,\nAdam",
+   "thread": 2,
+   "to": "Daniel Okafor <daniel.okafor@haldenrobotics.com>"
+  },
+  {
+   "account": "personal",
+   "subject": "Re: Your application: Product Engineering Intern",
+   "ago": 95,
+   "from": "Daniel Okafor <daniel.okafor@haldenrobotics.com>",
+   "read": false,
+   "text": "Hi Adam,\n\nThe team loved talking to you. We'd like to invite you to the final round: a half day at our lab, where you'll build something small with two of our engineers.\n\nWould next Friday at 9:30 work? We'll cover your travel. Details are attached.\n\nBest,\nDaniel",
+   "category": "work",
+   "summary": "You're through to the final round! Proposes next Friday 9:30 at their lab, travel paid.",
+   "why": "Next step of your application",
+   "important": true,
+   "thread": 2,
+   "pdf": "Final round details.pdf",
+   "flagged": true
+  },
+  {
+   "account": "uni",
+   "subject": "Draft of chapter 2",
+   "ago": 3180,
+   "text": "Dear Professor Marsh,\n\nPlease find my draft of chapter 2 attached. I'm not sure about the structure of the methods section, so any feedback there would help a lot.\n\nBest regards,\nAdam",
+   "thread": 3,
+   "to": "Helen Marsh <h.marsh@westbrook-uni.edu>",
+   "pdf": "Chapter 2 draft.pdf"
+  },
+  {
+   "account": "uni",
+   "subject": "Re: Draft of chapter 2",
+   "ago": 192,
+   "from": "Helen Marsh <h.marsh@westbrook-uni.edu>",
+   "read": false,
+   "text": "Dear Adam,\n\nThis is a strong draft. The argument is clear and the examples are well chosen.\n\nThree things to work on:\n- Move the methods section before the case study\n- Add two or three sources from the last five years\n- Shorten the introduction, it repeats chapter 1\n\nCould you send me the revised version by Monday? Then we can discuss it at our meeting.\n\nBest wishes,\nHelen Marsh",
+   "category": "work",
+   "summary": "Strong draft. Move methods earlier, add recent sources, shorten the intro. Revised version due Monday.",
+   "why": "Feedback from your professor, with a deadline",
+   "important": true,
+   "thread": 3,
+   "pdf": "Chapter 2 with comments.pdf"
+  },
+  {
+   "account": "icloud",
+   "subject": "Lisbon in May??",
+   "ago": 5760,
+   "from": "Leo Martins <leo.martins@fastpost.me>",
+   "read": true,
+   "text": "Adam! Nina!\n\nFlights to Lisbon are stupidly cheap in May. Who's in?\n\nLeo",
+   "category": "work",
+   "summary": "Suggests a trip to Lisbon in May.",
+   "why": "A friend writing to you",
+   "important": false,
+   "thread": 4
+  },
+  {
+   "account": "icloud",
+   "subject": "Re: Lisbon in May??",
+   "ago": 5720,
+   "from": "Nina Kowalski <nina.kowalski@fastpost.me>",
+   "read": true,
+   "text": "IN. I found a flat in Alfama with a terrace, sleeps four.\n\nNina",
+   "category": "work",
+   "summary": "She's in, and found a flat with a terrace.",
+   "why": "A friend writing to you",
+   "important": false,
+   "thread": 4
+  },
+  {
+   "account": "icloud",
+   "subject": "Re: Lisbon in May??",
+   "ago": 5640,
+   "text": "Say less. I can do the 8th to the 12th.\n\nAdam",
+   "thread": 4,
+   "to": "Leo Martins <leo.martins@fastpost.me>"
+  },
+  {
+   "account": "icloud",
+   "subject": "Re: Lisbon in May??",
+   "ago": 1800,
+   "from": "Leo Martins <leo.martins@fastpost.me>",
+   "read": true,
+   "text": "8th to 12th works for me too. Adam, you're in charge of finding the best pastel de nata.",
+   "category": "work",
+   "summary": "The 8th to 12th works. You're in charge of pastel de nata.",
+   "why": "A friend writing to you",
+   "important": false,
+   "thread": 4
+  },
+  {
+   "account": "icloud",
+   "subject": "Re: Lisbon in May??",
+   "ago": 140,
+   "from": "Nina Kowalski <nina.kowalski@fastpost.me>",
+   "read": false,
+   "text": "Booked the flat!! It's 85 each, no rush.\n\nAdam, can you grab the flights tonight? The 7:15 one is still cheap but there are only a few seats left.\n\nNina",
+   "category": "work",
+   "summary": "Flat is booked, 85 each. Asks you to book the 7:15 flights tonight.",
+   "why": "Asks you to do something today",
+   "important": true,
+   "thread": 4
+  },
+  {
+   "account": "uni",
+   "subject": "Slides for Wednesday",
+   "ago": 1920,
+   "from": "Priya Nair <priya.nair@westbrook-uni.edu>",
+   "read": true,
+   "text": "Hey Adam,\n\nI did slides 1 to 6. Could you take the results part and the demo?\n\nPriya",
+   "category": "work",
+   "summary": "Asks you to take the results slides and the demo.",
+   "why": "Your group project",
+   "important": false,
+   "thread": 5
+  },
+  {
+   "account": "uni",
+   "subject": "Re: Slides for Wednesday",
+   "ago": 1860,
+   "text": "On it! I'll have them done tomorrow evening.\n\nAdam",
+   "thread": 5,
+   "to": "Priya Nair <priya.nair@westbrook-uni.edu>"
+  },
+  {
+   "account": "uni",
+   "subject": "Re: Slides for Wednesday",
+   "ago": 300,
+   "from": "Priya Nair <priya.nair@westbrook-uni.edu>",
+   "read": false,
+   "text": "Amazing, thank you! Want to rehearse on Tuesday at 6 in the library? I booked room 204 just in case.\n\nPriya",
+   "category": "work",
+   "summary": "Rehearsal Tuesday at 6 in the library, room 204?",
+   "why": "Your group project",
+   "important": false,
+   "thread": 5
+  },
+  {
+   "account": "icloud",
+   "subject": "Sunday lunch",
+   "ago": 365,
+   "from": "Mum <mum@familymail.me>",
+   "read": false,
+   "text": "Hi Adam love,\n\nAre you coming on Sunday? Your grandmother is making her lasagne and she's asked about you three times already.\n\nBring laundry if you need to :)\n\nMum xx",
+   "category": "work",
+   "summary": "Asks if you're coming to Sunday lunch. Grandma's making lasagne.",
+   "why": "Family, waiting for an answer",
+   "important": false,
+   "thread": 6
+  },
+  {
+   "account": "personal",
+   "subject": "Would you come on the podcast?",
+   "ago": 540,
+   "from": "Sofia Reyes <sofia@longwaveradio.fm>",
+   "read": false,
+   "text": "Hi Adam,\n\nI host Longwave, a small show about people who build things. I came across your projects and would love to have you on.\n\nIt's about 40 minutes, very relaxed, recorded online. Any chance you're free in the next few weeks?\n\nSofia",
+   "category": "work",
+   "summary": "Invites you on her podcast about people who build things, 40 minutes online.",
+   "why": "Personal invitation",
+   "important": false,
+   "thread": 7
+  },
+  {
+   "account": "studio",
+   "subject": "Quick one about the pitch deck",
+   "ago": 660,
+   "from": "Tom Becker <tom@paperplane.studio>",
+   "read": true,
+   "text": "Adam, I moved the pricing slide to the end and cut two pages. Have a look when you get a minute, nothing urgent.\n\nTom",
+   "category": "work",
+   "summary": "Reordered the pitch deck and cut two pages. Not urgent.",
+   "why": "A colleague writing to you",
+   "important": false,
+   "thread": 8
+  },
+  {
+   "account": "personal",
+   "subject": "Boiler visit on Thursday",
+   "ago": 1500,
+   "from": "Grace Whitfield <grace@whitfieldlettings.co>",
+   "read": true,
+   "text": "Dear Adam,\n\nThe engineer will be with you on Thursday between 8:00 and 11:00 to look at the boiler. Could someone be home to let him in?\n\nKind regards,\nGrace",
+   "category": "work",
+   "summary": "Boiler engineer comes Thursday 8:00 to 11:00. Someone needs to be home.",
+   "why": "About your flat, needs someone home",
+   "important": true,
+   "thread": 9
+  },
+  {
+   "account": "uni",
+   "subject": "Course registration closes on Friday",
+   "ago": 420,
+   "from": "Westbrook Student Office <studentoffice@westbrook-uni.edu>",
+   "read": false,
+   "text": "Dear Adam,\n\nYou have not yet chosen your elective for next term. Registration closes on Friday at 23:59.\n\nStudent Office",
+   "category": "info",
+   "summary": "You haven't picked your elective yet. Registration closes Friday 23:59.",
+   "why": "A deadline that applies to you",
+   "important": true
+  },
+  {
+   "account": "personal",
+   "subject": "Your verification code",
+   "ago": 4,
+   "from": "Northbank <no-reply@northbank-online.com>",
+   "read": false,
+   "text": "Hi Adam,\n\nYour Northbank verification code is 482 913.\n\nIt expires in 10 minutes. Never share this code with anyone.",
+   "category": "security",
+   "summary": "Code 482 913",
+   "why": "Verification code",
+   "important": false,
+   "source": "heuristic"
+  },
+  {
+   "account": "personal",
+   "subject": "New sign-in from a Mac",
+   "ago": 240,
+   "from": "Codeharbor <security@codeharbor.dev>",
+   "read": false,
+   "text": "Hi Adam,\n\nWe noticed a new sign-in to your account from a MacBook Pro in London.\n\nIf this was you, there's nothing to do.",
+   "category": "security",
+   "summary": "New sign-in from a MacBook Pro in London.",
+   "why": "Sign-in alert",
+   "important": false
+  },
+  {
+   "account": "studio",
+   "subject": "Reset your password",
+   "ago": 1560,
+   "from": "Framewell <no-reply@framewell.app>",
+   "read": true,
+   "text": "Hi Adam,\n\nSomeone asked to reset the password of your Framewell account. If it was you, use the link in this email within one hour.",
+   "category": "security",
+   "summary": "Password reset you asked for.",
+   "why": "Password reset",
+   "important": false,
+   "source": "heuristic"
+  },
+  {
+   "account": "icloud",
+   "subject": "Two-factor authentication is on",
+   "ago": 4320,
+   "from": "Parcelbox <account@parcelbox.app>",
+   "read": true,
+   "text": "Hi Adam,\n\nTwo-factor authentication is now on for your Parcelbox account.",
+   "category": "security",
+   "summary": "Two-factor is now on for your account.",
+   "why": "Account security notice",
+   "important": false
+  },
+  {
+   "account": "personal",
+   "subject": "Your booking is confirmed: London to Copenhagen",
+   "ago": 480,
+   "from": "Skylark Air <bookings@skylark-air.com>",
+   "read": false,
+   "category": "info",
+   "summary": "Flight to Copenhagen on Saturday 18:40, seat 14A. Reference K7RW2M.",
+   "why": "Booking confirmation",
+   "important": false,
+   "design": {
+    "brand": "Skylark Air",
+    "color": "#0a6cff",
+    "headline": "You're off to Copenhagen, Adam!",
+    "intro": "Your booking is confirmed. Check-in opens 24 hours before departure.",
+    "blocks": [
+     {
+      "rows": [
+       [
+        "Reference",
+        "K7RW2M"
+       ],
+       [
+        "Departs",
+        "Sat 18:40, London"
+       ],
+       [
+        "Arrives",
+        "Sat 21:35, Copenhagen"
+       ],
+       [
+        "Seat",
+        "14A, window"
+       ],
+       [
+        "Total",
+        "£64.20"
+       ]
+      ]
+     }
+    ],
+    "button": "Manage booking",
+    "color2": "#53b7ff",
+    "emoji": "✈️"
+   }
+  },
+  {
+   "account": "icloud",
+   "subject": "Your parcel arrives today",
+   "ago": 165,
+   "from": "Parcelbox <updates@parcelbox.app>",
+   "read": false,
+   "category": "info",
+   "summary": "Your desk lamp arrives today between 14:00 and 16:00.",
+   "why": "Delivery update",
+   "important": false,
+   "design": {
+    "brand": "Parcelbox",
+    "color": "#ff7a1a",
+    "headline": "Arriving today, Adam",
+    "intro": "Your parcel from Hygge & Oak is out for delivery.",
+    "blocks": [
+     {
+      "rows": [
+       [
+        "Item",
+        "Arc desk lamp"
+       ],
+       [
+        "When",
+        "14:00 to 16:00"
+       ],
+       [
+        "Driver",
+        "Marcus"
+       ]
+      ]
+     }
+    ],
+    "button": "Track parcel",
+    "color2": "#ffb23e",
+    "emoji": "📦"
+   }
+  },
+  {
+   "account": "studio",
+   "subject": "Invoice #1042 was paid",
+   "ago": 1740,
+   "from": "Ledgerly <receipts@ledgerly.io>",
+   "read": false,
+   "text": "Hi Adam,\n\nGood news: Lumen Architects just paid invoice #1042 for £1,850.00.\n\nThe money should reach your bank in 2 days.",
+   "category": "info",
+   "summary": "Lumen Architects paid your £1,850 invoice.",
+   "why": "Payment notification",
+   "important": false
+  },
+  {
+   "account": "personal",
+   "subject": "Your monthly statement is ready",
+   "ago": 1980,
+   "from": "Northbank <statements@northbank-online.com>",
+   "read": true,
+   "text": "Hi Adam,\n\nYour statement for last month is ready to view in the app.",
+   "category": "info",
+   "summary": "Last month's bank statement is ready.",
+   "why": "Bank statement",
+   "important": false
+  },
+  {
+   "account": "personal",
+   "subject": "Your receipt from Tonewave",
+   "ago": 3000,
+   "from": "Tonewave <billing@tonewave.fm>",
+   "read": true,
+   "category": "info",
+   "summary": "£10.99 for Tonewave Premium.",
+   "why": "Receipt",
+   "important": false,
+   "design": {
+    "brand": "Tonewave",
+    "color": "#7b3ff2",
+    "headline": "Thanks, Adam",
+    "intro": "Here's your receipt for this month.",
+    "blocks": [
+     {
+      "rows": [
+       [
+        "Tonewave Premium",
+        "£10.99"
+       ],
+       [
+        "Payment",
+        "Card ending 4471"
+       ]
+      ]
+     }
+    ],
+    "color2": "#c04bff",
+    "emoji": "🎧"
+   }
+  },
+  {
+   "account": "icloud",
+   "subject": "Order confirmed: Arc desk lamp",
+   "ago": 4560,
+   "from": "Hygge & Oak <orders@hyggeandoak.com>",
+   "read": true,
+   "text": "Hi Adam,\n\nThank you for your order! We're packing your Arc desk lamp now.\n\nTotal: £79.00",
+   "category": "info",
+   "summary": "Your £79 desk lamp order is confirmed.",
+   "why": "Order confirmation",
+   "important": false
+  },
+  {
+   "account": "uni",
+   "subject": "2 books due next week",
+   "ago": 1680,
+   "from": "Westbrook Library <library@westbrook-uni.edu>",
+   "read": false,
+   "text": "Hello Adam,\n\nTwo of your loans are due next Tuesday:\n- The Design of Everyday Things\n- Thinking in Systems\n\nYou can renew both online.",
+   "category": "info",
+   "summary": "Two library books are due next Tuesday. You can renew online.",
+   "why": "Library notice",
+   "important": false
+  },
+  {
+   "account": "personal",
+   "subject": "You're booked: Climbing basics",
+   "ago": 3240,
+   "from": "Pulse Gym <hello@pulsegym.co>",
+   "read": true,
+   "text": "Hi Adam,\n\nYou're booked for Climbing basics on Monday at 19:00. Bring water and comfortable clothes.",
+   "category": "info",
+   "summary": "Climbing class booked, Monday 19:00.",
+   "why": "Booking confirmation",
+   "important": false
+  },
+  {
+   "account": "studio",
+   "subject": "Deployment succeeded: solberg-site",
+   "ago": 60.0,
+   "from": "Codeharbor <notifications@codeharbor.dev>",
+   "read": false,
+   "text": "solberg-site was deployed to preview.\n\nBuild time: 41s\nTriggered by Adam",
+   "category": "info",
+   "summary": "The Solberg preview deployed fine in 41 seconds.",
+   "why": "Automatic notification",
+   "important": false
+  },
+  {
+   "account": "personal",
+   "subject": "☕ The robots are learning to fold laundry",
+   "ago": 180,
+   "from": "The Morning Kettle <hello@morningkettle.news>",
+   "read": false,
+   "category": "noise",
+   "summary": "Daily digest: laundry robots, a tiny satellite and better toast.",
+   "why": "Newsletter",
+   "important": false,
+   "design": {
+    "brand": "The Morning Kettle",
+    "color": "#ff5f45",
+    "headline": "The robots are learning to fold laundry",
+    "intro": "Good morning Adam. Here's what's worth knowing today, in four minutes.",
+    "blocks": [
+     {
+      "icon": "🤖",
+      "title": "Laundry, solved?",
+      "text": "A lab in Osaka taught a robot arm to fold a T-shirt in nine seconds. Fitted sheets remain beyond science."
+     },
+     {
+      "icon": "🛰️",
+      "title": "The smallest satellite yet",
+      "text": "It's the size of a sugar cube and it's already taking photos."
+     },
+     {
+      "icon": "🍞",
+      "title": "Better toast",
+      "text": "A chef's case for the freezer. We tried it. He's right."
+     }
+    ],
+    "button": "Read the full edition",
+    "color2": "#ffa24a",
+    "emoji": "☕"
+   }
+  },
+  {
+   "account": "personal",
+   "subject": "Adam, 30% off everything ends tonight 🌿",
+   "ago": 100,
+   "from": "Fern & Pine <hello@fernandpine.shop>",
+   "read": false,
+   "category": "noise",
+   "summary": "30% off house plants until midnight.",
+   "why": "Bulk mail with sale wording",
+   "important": false,
+   "design": {
+    "brand": "Fern & Pine",
+    "color": "#1f8a5b",
+    "headline": "30% off everything. Tonight only.",
+    "intro": "Hey Adam, your windowsill called. It's lonely.",
+    "blocks": [
+     {
+      "icon": "🪴",
+      "title": "Monstera Deliciosa",
+      "text": "Was £42, now £29.40"
+     },
+     {
+      "icon": "🌵",
+      "title": "Desert trio",
+      "text": "Was £24, now £16.80"
+     },
+     {
+      "icon": "💧",
+      "title": "Self-watering pot",
+      "text": "Was £18, now £12.60"
+     }
+    ],
+    "button": "Shop the sale",
+    "color2": "#7cc957",
+    "emoji": "🌿"
+   },
+   "source": "heuristic"
+  },
+  {
+   "account": "personal",
+   "subject": "Your new favourite shoes just dropped",
+   "ago": 330,
+   "from": "Strideway <run@strideway.run>",
+   "read": false,
+   "category": "noise",
+   "summary": "New running shoes, free shipping this week.",
+   "why": "Promotion",
+   "important": false,
+   "design": {
+    "brand": "STRIDEWAY",
+    "color": "#111111",
+    "headline": "Meet the Cloudline 3",
+    "intro": "Lighter, bouncier, and in a green you'll pretend to need, Adam.",
+    "blocks": [
+     {
+      "icon": "👟",
+      "title": "42 grams lighter",
+      "text": "New foam, same comfort."
+     },
+     {
+      "icon": "🚚",
+      "title": "Free shipping",
+      "text": "All week, no code needed."
+     }
+    ],
+    "button": "See the colours",
+    "color2": "#5b5b66",
+    "emoji": "👟"
+   }
+  },
+  {
+   "account": "studio",
+   "subject": "Issue 212: Buttons nobody clicks",
+   "ago": 1590,
+   "from": "Pixel Weekly <issue@pixelweekly.design>",
+   "read": false,
+   "category": "noise",
+   "summary": "Design newsletter: why buttons fail, plus 5 free fonts.",
+   "why": "Newsletter",
+   "important": false,
+   "design": {
+    "brand": "Pixel Weekly",
+    "color": "#5b4bff",
+    "headline": "Buttons nobody clicks",
+    "intro": "Hi Adam, this week we looked at 400 buttons so you don't have to.",
+    "blocks": [
+     {
+      "icon": "🖱️",
+      "title": "Why buttons fail",
+      "text": "It's rarely the colour. It's almost always the words."
+     },
+     {
+      "icon": "🔤",
+      "title": "Five free fonts",
+      "text": "Including one with a truly excellent ampersand."
+     },
+     {
+      "icon": "🎨",
+      "title": "Palette of the week",
+      "text": "Moss, clay and a very brave orange."
+     }
+    ],
+    "button": "Open issue 212",
+    "color2": "#b14bff",
+    "emoji": "🎨"
+   }
+  },
+  {
+   "account": "personal",
+   "subject": "Dinner's on us, Adam 🍜",
+   "ago": 1470,
+   "from": "Tastebud <yum@tastebud.kitchen>",
+   "read": false,
+   "category": "noise",
+   "summary": "£10 off your next meal kit.",
+   "why": "Promotion",
+   "important": false,
+   "design": {
+    "brand": "Tastebud",
+    "color": "#e8364f",
+    "headline": "£10 off your next box",
+    "intro": "We miss you, Adam. So do the noodles.",
+    "blocks": [
+     {
+      "icon": "🍜",
+      "title": "Miso ramen",
+      "text": "25 minutes"
+     },
+     {
+      "icon": "🌮",
+      "title": "Smoky bean tacos",
+      "text": "20 minutes"
+     },
+     {
+      "icon": "🍋",
+      "title": "Lemon orzo",
+      "text": "15 minutes"
+     }
+    ],
+    "button": "Claim £10 off",
+    "color2": "#ff8f5a",
+    "emoji": "🍜"
+   }
+  },
+  {
+   "account": "uni",
+   "subject": "This week: salsa, chess and a haunted boat",
+   "ago": 1830,
+   "from": "Westbrook Societies <societies@westbrook-uni.edu>",
+   "read": false,
+   "category": "noise",
+   "summary": "University-wide list of club events.",
+   "why": "University-wide list",
+   "important": false,
+   "design": {
+    "brand": "Westbrook Societies",
+    "color": "#0f7c8c",
+    "headline": "What's on this week",
+    "intro": "14 events, most of them free, one of them haunted.",
+    "blocks": [
+     {
+      "icon": "💃",
+      "title": "Salsa for beginners",
+      "text": "Tuesday 19:00, Main Hall"
+     },
+     {
+      "icon": "♟️",
+      "title": "Chess night",
+      "text": "Wednesday 18:30, Café"
+     },
+     {
+      "icon": "👻",
+      "title": "The haunted boat",
+      "text": "Friday 21:00, bring a torch"
+     }
+    ],
+    "button": "See all events",
+    "color2": "#38c6b4",
+    "emoji": "🎉"
+   }
+  },
+  {
+   "account": "personal",
+   "subject": "Weekend escapes from £39",
+   "ago": 3060,
+   "from": "Wanderly <deals@wanderly.travel>",
+   "read": true,
+   "category": "noise",
+   "summary": "Cheap weekend trips.",
+   "why": "Promotion",
+   "important": false,
+   "design": {
+    "brand": "Wanderly",
+    "color": "#0077b6",
+    "headline": "Weekend escapes from £39",
+    "intro": "Pack light, Adam.",
+    "blocks": [
+     {
+      "icon": "🏔️",
+      "title": "Innsbruck",
+      "text": "from £59"
+     },
+     {
+      "icon": "🏖️",
+      "title": "Valencia",
+      "text": "from £44"
+     },
+     {
+      "icon": "🏰",
+      "title": "Edinburgh",
+      "text": "from £39"
+     }
+    ],
+    "button": "Find a trip",
+    "color2": "#00c2d1",
+    "emoji": "🧳"
+   }
+  },
+  {
+   "account": "studio",
+   "subject": "Adam, 7 growth hacks your competitors hate",
+   "ago": 3300,
+   "from": "Growthly <team@growthly.io>",
+   "read": false,
+   "category": "noise",
+   "summary": "Marketing newsletter pushing a webinar.",
+   "why": "Newsletter",
+   "important": false,
+   "design": {
+    "brand": "Growthly",
+    "color": "#ff3d81",
+    "headline": "7 hacks your competitors hate",
+    "intro": "Number four will make you sigh, Adam.",
+    "blocks": [
+     {
+      "icon": "📈",
+      "title": "The big one",
+      "text": "Send more emails about sending fewer emails."
+     },
+     {
+      "icon": "🎟️",
+      "title": "Free webinar",
+      "text": "Only 9,999 seats left."
+     }
+    ],
+    "button": "Save my seat",
+    "color2": "#ff914d",
+    "emoji": "🚀"
+   }
+  },
+  {
+   "account": "icloud",
+   "subject": "Last chance: smart bulbs, 2 for 1",
+   "ago": 4380,
+   "from": "Lumo Home <offers@lumohome.store>",
+   "read": true,
+   "category": "noise",
+   "summary": "2 for 1 on smart bulbs.",
+   "why": "Bulk mail with sale wording",
+   "important": false,
+   "design": {
+    "brand": "Lumo Home",
+    "color": "#f5a300",
+    "headline": "2 for 1 on smart bulbs",
+    "intro": "16 million colours. You'll use warm white.",
+    "blocks": [
+     {
+      "icon": "💡",
+      "title": "Lumo Glow",
+      "text": "Works with everything"
+     }
+    ],
+    "button": "Shop bulbs",
+    "color2": "#ffd24a",
+    "emoji": "💡"
+   },
+   "source": "heuristic"
+  },
+  {
+   "account": "personal",
+   "subject": "The man who catalogued every cloud",
+   "ago": 4680,
+   "from": "Longread Club <letters@longread.club>",
+   "read": true,
+   "category": "noise",
+   "summary": "One long story: the cloud archivist.",
+   "why": "Newsletter",
+   "important": false,
+   "design": {
+    "brand": "Longread Club",
+    "color": "#334e68",
+    "headline": "The man who catalogued every cloud",
+    "intro": "A 14 minute read for a slow evening.",
+    "blocks": [
+     {
+      "icon": "☁️",
+      "title": "From the story",
+      "text": "He began in 1974 with a pencil and a deckchair. He has never missed a day."
+     }
+    ],
+    "button": "Read the story",
+    "color2": "#829ab1",
+    "emoji": "☁️"
+   }
+  },
+  {
+   "account": "personal",
+   "subject": "Winter sale: up to 80% off",
+   "ago": 5880,
+   "from": "Playforge <news@playforge.games>",
+   "read": false,
+   "category": "noise",
+   "summary": "Games sale, up to 80% off.",
+   "why": "Bulk mail with sale wording",
+   "important": false,
+   "design": {
+    "brand": "PLAYFORGE",
+    "color": "#4b1fa8",
+    "headline": "Up to 80% off 2,000 games",
+    "intro": "Your backlog can take it, Adam.",
+    "blocks": [
+     {
+      "icon": "🎮",
+      "title": "Moss & Magic",
+      "text": "-60%"
+     },
+     {
+      "icon": "🚂",
+      "title": "Tiny Trains 2",
+      "text": "-75%"
+     }
+    ],
+    "button": "Browse the sale",
+    "color2": "#e0389a",
+    "emoji": "🎮"
+   },
+   "source": "heuristic"
+  },
+  {
+   "account": "studio",
+   "subject": "Your weekly developer digest",
+   "ago": 6060,
+   "from": "Stackline <digest@stackline.dev>",
+   "read": true,
+   "category": "noise",
+   "summary": "Weekly links for developers.",
+   "why": "Newsletter",
+   "important": false,
+   "design": {
+    "brand": "Stackline",
+    "color": "#0b7285",
+    "headline": "This week in code",
+    "intro": "Ten links, two arguments and one very good bug.",
+    "blocks": [
+     {
+      "icon": "🐛",
+      "title": "The 500 mile email",
+      "text": "A classic, still wonderful."
+     },
+     {
+      "icon": "⚡",
+      "title": "Faster builds",
+      "text": "Cut yours in half with one setting."
+     }
+    ],
+    "button": "Read the digest",
+    "color2": "#3bc9db",
+    "emoji": "⌨️"
+   }
+  },
+  {
+   "account": "personal",
+   "subject": "ADAM, you may have already won!!",
+   "ago": 400,
+   "from": "SuperVoucher <win@supervoucher.club>",
+   "read": false,
+   "text": "You could be today's lucky winner.",
+   "category": "unsubscribed",
+   "summary": "",
+   "why": "You unsubscribed",
+   "important": false,
+   "source": "rule"
+  },
+  {
+   "account": "personal",
+   "subject": "This coin will 100x (probably)",
+   "ago": 1770,
+   "from": "CryptoMoon Daily <gm@cryptomoon.daily>",
+   "read": false,
+   "text": "To the moon, allegedly.",
+   "category": "unsubscribed",
+   "summary": "",
+   "why": "You unsubscribed",
+   "important": false,
+   "source": "rule"
+  },
+  {
+   "account": "personal",
+   "subject": "Your mattress misses you",
+   "ago": 3120,
+   "from": "Mattress Kingdom <sleep@mattresskingdom.store>",
+   "read": false,
+   "text": "Huge mattress savings inside.",
+   "category": "unsubscribed",
+   "summary": "",
+   "why": "You unsubscribed",
+   "important": false,
+   "source": "rule"
+  },
+  {
+   "account": "personal",
+   "subject": "Your signed tenancy agreement",
+   "ago": 201600,
+   "from": "Grace Whitfield <grace@whitfieldlettings.co>",
+   "read": true,
+   "text": "Dear Adam,\n\nAttached is your signed agreement. The rent is £780 a month, due on the 1st, and your notice period is two months.\n\nWelcome!\nGrace",
+   "category": "info",
+   "summary": "",
+   "why": "",
+   "important": false,
+   "box": "Archive",
+   "pdf": "Tenancy agreement.pdf"
+  },
+  {
+   "account": "uni",
+   "subject": "Your results: Interaction Design",
+   "ago": 108000,
+   "from": "Westbrook Exams <exams@westbrook-uni.edu>",
+   "read": true,
+   "text": "Dear Adam,\n\nYour result for Interaction Design is 78, a distinction. You ranked 6th out of 143 students.\n\nCongratulations!\nExams Office",
+   "category": "info",
+   "summary": "",
+   "why": "",
+   "important": false,
+   "box": "Archive"
+  },
+  {
+   "account": "uni",
+   "subject": "Your results: Statistics II",
+   "ago": 109440,
+   "from": "Westbrook Exams <exams@westbrook-uni.edu>",
+   "read": true,
+   "text": "Dear Adam,\n\nYour result for Statistics II is 64.\n\nExams Office",
+   "category": "info",
+   "summary": "",
+   "why": "",
+   "important": false,
+   "box": "Archive"
+  },
+  {
+   "account": "personal",
+   "subject": "Your application to Orbit Labs",
+   "ago": 46080,
+   "from": "Orbit Labs <talent@orbitlabs.space>",
+   "read": true,
+   "text": "Hi Adam,\n\nThank you for your application for the design engineering internship. We had many strong candidates and won't be moving forward this time. Please do apply again next year.\n\nOrbit Labs",
+   "category": "info",
+   "summary": "",
+   "why": "",
+   "important": false,
+   "box": "Archive"
+  },
+  {
+   "account": "personal",
+   "subject": "Internship at Fieldnote: next steps",
+   "ago": 30240,
+   "from": "Mira Chen <mira@fieldnote.app>",
+   "read": true,
+   "text": "Hi Adam,\n\nThanks for sending your application! We'd like to set up an interview. Are you free the week after next?\n\nMira",
+   "category": "info",
+   "summary": "",
+   "why": "",
+   "important": false,
+   "box": "Archive"
+  },
+  {
+   "account": "personal",
+   "subject": "Your booking is confirmed: Copenhagen to London",
+   "ago": 86400,
+   "from": "Skylark Air <bookings@skylark-air.com>",
+   "read": true,
+   "text": "Hi Adam,\n\nYour flight home is confirmed. Reference M2QX8T, seat 9C.",
+   "category": "info",
+   "summary": "",
+   "why": "",
+   "important": false,
+   "box": "Archive"
+  },
+  {
+   "account": "studio",
+   "subject": "Invoice received",
+   "ago": 28800,
+   "from": "Lumen Architects <studio@lumenarchitects.co>",
+   "read": true,
+   "text": "Hi Adam,\n\nWe've received invoice #1042 for £1,850.00 and will pay it within 14 days.\n\nThanks,\nLumen Architects",
+   "category": "info",
+   "summary": "",
+   "why": "",
+   "important": false,
+   "box": "Archive"
+  },
+  {
+   "account": "studio",
+   "subject": "Contract and first payment",
+   "ago": 64800,
+   "from": "Maya Lindqvist <maya@solbergcoffee.co>",
+   "read": true,
+   "text": "Hi Adam,\n\nSigned contract attached. The total is £4,200, half now and half at launch.\n\nMaya",
+   "category": "info",
+   "summary": "",
+   "why": "",
+   "important": false,
+   "box": "Archive",
+   "pdf": "Solberg contract.pdf"
+  },
+  {
+   "account": "icloud",
+   "subject": "Photos from the hike",
+   "ago": 72000,
+   "from": "Leo Martins <leo.martins@fastpost.me>",
+   "read": true,
+   "text": "Adam your face at the summit is my new wallpaper.\n\nLeo",
+   "category": "info",
+   "summary": "",
+   "why": "",
+   "important": false,
+   "box": "Archive"
+  },
+  {
+   "account": "personal",
+   "subject": "Welcome to Pulse, Adam",
+   "ago": 172800,
+   "from": "Pulse Gym <hello@pulsegym.co>",
+   "read": true,
+   "text": "Hi Adam,\n\nYour membership has started. It's £24 a month and you can cancel any time.",
+   "category": "info",
+   "summary": "",
+   "why": "",
+   "important": false,
+   "box": "Archive"
+  }
+ ],
+ "arriving": [
+  {
+   "account": "personal",
+   "subject": "Your login code",
+   "ago": 0,
+   "from": "Codeharbor <no-reply@codeharbor.dev>",
+   "read": false,
+   "text": "Hi Adam,\n\nYour login code is 739204. It expires in 10 minutes.\n\nIf you didn't ask for this, you can ignore this email."
+  },
+  {
+   "account": "personal",
+   "subject": "Re: Your application: Product Engineering Intern",
+   "ago": 0,
+   "from": "Daniel Okafor <daniel.okafor@haldenrobotics.com>",
+   "read": false,
+   "text": "Hi Adam,\n\nGood news: we have a spot on the team starting in June, and we'd like you to have it.\n\nCould you let me know by tomorrow whether you're still interested? I'll send the full offer right after.\n\nBest,\nDaniel",
+   "thread": 2
+  },
+  {
+   "account": "personal",
+   "subject": "Adam, your free snack box is waiting 🍪",
+   "ago": 0,
+   "from": "Snackcrate <hey@snackcrate.club>",
+   "read": false,
+   "design": {
+    "brand": "Snackcrate",
+    "color": "#d9480f",
+    "headline": "A free box of snacks",
+    "intro": "It's free, Adam. You just pay for the next eleven.",
+    "blocks": [
+     {
+      "icon": "🍪",
+      "title": "12 snacks",
+      "text": "From 6 countries"
+     }
+    ],
+    "button": "Get my box",
+    "color2": "#ffa94d",
+    "emoji": "🍪"
+   }
+  },
+  {
+   "account": "icloud",
+   "subject": "Re: Lisbon in May??",
+   "ago": 0,
+   "from": "Leo Martins <leo.martins@fastpost.me>",
+   "read": false,
+   "text": "Adam I just found out there's a tram that goes past our flat. A TRAM.\n\nAlso, did you get the flights? Nina's asking.\n\nLeo",
+   "thread": 4
+  }
+ ]
+}

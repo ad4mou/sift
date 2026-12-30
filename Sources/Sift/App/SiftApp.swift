@@ -17,11 +17,19 @@ struct SiftApp: App {
     }
 
     var body: some Scene {
-        MenuBarExtra {
+        MenuBarExtra(isInserted: menuBarIcon) {
             MenuBarContent(model: delegate.model, delegate: delegate)
         } label: {
             MenuBarLabel(model: delegate.model)
         }
+    }
+
+    /// Follows the setting. ⌘-dragging the icon off the menu bar turns it off too.
+    private var menuBarIcon: Binding<Bool> {
+        let model = delegate.model
+        return Binding(
+            get: { model.settings.showMenuBarIcon },
+            set: { if model.settings.showMenuBarIcon != $0 { model.settings.showMenuBarIcon = $0 } })
     }
 }
 
@@ -50,6 +58,7 @@ private struct MenuBarContent: View {
         }
         if let p = model.claudeProblem { Text("⚠︎ \(p.prefix(60))") }
         if model.accessProblem != nil { Text("⚠︎ Needs Full Disk Access") }
+        if Demo.isOn { Button("Receive Next Demo Email   ⌃⌥N") { Demo.receiveNext() } }
         Button("Check Now") { Task { await model.refresh() } }
         Divider()
         Button("Settings…") { delegate.showWindow(settings: true) }
@@ -69,6 +78,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+        if Demo.isOn {
+            Demo.pauseRealSift()
+            // ⌃⌥N: the next demo email arrives.
+            NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+                guard event.keyCode == 45, event.modifierFlags.intersection(.deviceIndependentFlagsMask) == [.control, .option] else { return event }
+                Demo.receiveNext()
+                return nil
+            }
+        }
         model.showInWindow = { [weak self] in self?.showWindow() }
         model.closePanel = { [weak self] in self?.panel.hide() }
 
@@ -83,9 +101,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 if self.model.quickBar.query.isEmpty { self.panel.hide() } else { self.model.quickBar.reset(""); self.model.quickBar.update(self.model) }
                 return true
             }
-            guard self.model.isCommandBarVisible else { return false }
-            self.model.closeCommandBar()
-            return true
+            if self.model.isCommandBarVisible { self.model.closeCommandBar(); return true }
+            // Esc closes what you're writing (it stays as a draft).
+            if self.model.composer.draft != nil { self.model.composer.close(); return true }
+            return false
         }
         router.update(settings: model.settings)
         router.start()
@@ -108,10 +127,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         model.start()
+        // Without this, macOS slows down Sift's timers while its window is
+        // closed (App Nap). The Mac can still sleep.
+        backgroundActivity = ProcessInfo.processInfo.beginActivity(options: .userInitiatedAllowingIdleSystemSleep,
+                                                                   reason: "Sorting new mail")
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
+            // Now for mail already here, again once Wi-Fi is surely back.
+            for delay in [2.0, 15] {
+                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { self?.model.catchUp("woke up") }
+            }
+        }
         // Opening Sift shows its window. The menu bar icon can hide behind the
-        // notch, so never rely on it being the only way in.
-        showWindow()
+        // notch, so never rely on it being the only way in. Started by macOS at
+        // login, it stays in the background.
+        if !Self.launchedAtLogin, !CommandLine.arguments.contains("--background") { showWindow() }
     }
+
+    private var backgroundActivity: NSObjectProtocol?
+
+    private static var launchedAtLogin: Bool {
+        guard let event = NSAppleEventManager.shared().currentAppleEvent else { return false }
+        return event.eventID == kAEOpenApplication
+            && event.paramDescriptor(forKeyword: keyAEPropData)?.enumCodeValue == keyAELaunchedAsLogInItem
+    }
+
+    /// Quitting while an email is on its way: send it first.
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard model.composer.isBusy else { return .terminateNow }
+        model.composer.onIdle = { DispatchQueue.main.async { NSApp.reply(toApplicationShouldTerminate: true) } }
+        return .terminateLater
+    }
+
+    func applicationWillTerminate(_ notification: Notification) { if Demo.isOn { Demo.resumeRealSift() } }
+
+    func applicationDidBecomeActive(_ notification: Notification) { model.catchUp("opened") }
 
     /// Double-clicking Sift while it's running brings the window back.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
@@ -120,7 +169,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {
-        for url in urls where url.scheme == "sift" {
+        for var url in urls where url.scheme == (Demo.isOn ? "siftdemo" : "sift") {
+            if Demo.isOn, let same = URL(string: url.absoluteString.replacingOccurrences(of: "siftdemo:", with: "sift:")) { url = same }
             if model.handle(url) { continue }
             switch url.host {
             case "panel":
@@ -131,6 +181,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     model.quickBar.update(model)
                 }
             case "settings": showWindow(settings: true)
+            case "compose": model.newEmail()
+            case "receive": Demo.receiveNext()
+            case "test-notification": Notifier.shared.postTest()
             default: showWindow()
             }
         }

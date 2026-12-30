@@ -17,7 +17,7 @@ final class MCPServer: @unchecked Sendable {
             Search all of the user's email (every account and folder, all time) by metadata. \
             Returns up to `limit` matches, newest first, one per line with id, date, sender, subject, folder, \
             flagged and a short preview. `query` words must ALL appear in the subject, sender or preview, so use \
-            few, distinctive words and try synonyms/other languages (the user writes in English and French) if \
+            few, distinctive words and try synonyms\(Demo.isOn ? "" : "/other languages the user gets mail in") if \
             nothing comes back. Use `body_contains` to search inside message text (slower; combine with from/after/before).
             """,
             "inputSchema": [

@@ -445,3 +445,59 @@ struct LiveClaude {
         #expect(VerificationCode.find(subject: "Welcome", body: body) == nil)
     }
 }
+
+@Suite struct ComposeTests {
+    private let mine: Set<String> = ["alex@uni.edu", "alex@home.com"]
+
+    @Test func parsesHeaders() {
+        let r = Recipient.parse(#""Lee, Ann" <ann@x.com>, bob@y.com; Zoé <zoe@z.fr>, undisclosed-recipients:;"#)
+        #expect(r.map(\.address) == ["ann@x.com", "bob@y.com", "zoe@z.fr"])
+        #expect(r.map(\.name) == ["Lee, Ann", "", "Zoé"])
+    }
+
+    @Test func replyGoesToSender() {
+        let r = Draft.replyRecipients(from: Recipient(address: "ann@x.com"), replyTo: "", to: "alex@uni.edu, bob@y.com", cc: "zoe@z.fr", fromMe: false, all: false, mine: mine)
+        #expect(r.to.map(\.address) == ["ann@x.com"] && r.cc.isEmpty)
+    }
+
+    @Test func replyAllLeavesMeOut() {
+        let r = Draft.replyRecipients(from: Recipient(address: "ann@x.com"), replyTo: "", to: "Alex@uni.edu, bob@y.com", cc: "zoe@z.fr, ann@x.com, alex@home.com", fromMe: false, all: true, mine: mine)
+        #expect(r.to.map(\.address) == ["ann@x.com", "bob@y.com"])
+        #expect(r.cc.map(\.address) == ["zoe@z.fr"])
+    }
+
+    @Test func replyToHeaderWins() {
+        let r = Draft.replyRecipients(from: Recipient(address: "no-reply@x.com"), replyTo: "Help <help@x.com>", to: "alex@uni.edu", cc: "", fromMe: false, all: false, mine: mine)
+        #expect(r.to.map(\.address) == ["help@x.com"])
+    }
+
+    @Test func answeringMyselfWritesToThem() {
+        let r = Draft.replyRecipients(from: Recipient(address: "alex@uni.edu"), replyTo: "", to: "ann@x.com", cc: "", fromMe: true, all: false, mine: mine)
+        #expect(r.to.map(\.address) == ["ann@x.com"])
+    }
+
+    @Test func subjects() {
+        #expect(Draft.subject("Lunch", .reply) == "Re: Lunch")
+        #expect(Draft.subject("RE: Lunch", .replyAll) == "RE: Lunch")
+        #expect(Draft.subject("Re: Lunch", .forward) == "Fwd: Re: Lunch")
+        #expect(Draft.subject("TR: Lunch", .forward) == "TR: Lunch")
+    }
+
+    @Test func htmlEscapesMineAndKeepsTheirs() {
+        var d = Draft(kind: .forward, from: Recipient(address: "alex@uni.edu"), accountID: "A", text: "a < b\nhttps://x.com/y.")
+        d.source = .init(rowID: 1, mailboxID: 1, accountID: "A", conversationID: 0, from: Recipient(name: "Ann", address: "ann@x.com"), to: "alex@uni.edu", subject: "Hi", date: Date())
+        let full = FullMessage(from: "", to: "", cc: "", replyTo: "", date: "", html: "<html><head><style>p{color:red}</style><title>T</title></head><body class=x><p>Hey</p></body></html>", text: "", attachments: [], hasRemoteContent: false)
+        let h = d.html(original: full)
+        #expect(h.contains("a &lt; b<br><a href=\"https://x.com/y\">https://x.com/y</a>."))
+        #expect(h.contains("<style>p{color:red}</style><p>Hey</p>") && !h.contains("<title>"))
+        #expect(h.contains("Forwarded message"))
+    }
+
+    @Test func scriptQuotesEverything() {
+        var d = Draft(kind: .new, from: Recipient(address: "alex@uni.edu"), accountID: "A", to: [Recipient(name: #"A "B" \"#, address: "ann@x.com")])
+        d.subject = "Hi\" & (do shell script \"x\") & \"\nBcc"
+        let s = MailSender.script(d, page: URL(fileURLWithPath: "/tmp/a.html"), files: [], bytes: 0, mailboxPath: [])
+        #expect(s.contains(#"set subject of d to "Hi\" & (do shell script \"x\") & \" Bcc""#))
+        #expect(s.contains(#"name:"A \"B\" \\""#))
+    }
+}

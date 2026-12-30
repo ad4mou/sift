@@ -2,5 +2,5 @@
 build/
 .swiftpm/
 *.xcodeproj/
-design/
 scripts/local.env
+.DS_Store

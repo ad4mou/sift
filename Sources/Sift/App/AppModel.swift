@@ -58,6 +58,7 @@ struct Banner: Equatable {
     var text: String
     var isError = false
     var canUndo = false
+    var seconds = 4.0
     var id = UUID()
 }
 
@@ -159,6 +160,7 @@ final class AppModel {
     }
     var assistantFocusRequest = 0
     let assistant = Assistant()
+    let composer = Composer()
     /// A message opened from outside the inbox lists (assistant link): any folder, any year.
     var externalMessage: MailMessage?
 
@@ -194,6 +196,7 @@ final class AppModel {
     func start() {
         assistant.onShowResults = { [weak self] r in self?.showAIResults(r) }
         MailApp.launchHidden()
+        MailSender.cleanUp()
         Notifier.shared.onOpen = { [weak self] mid in self?.read(messageID: mid) }
         Notifier.shared.requestPermission()
         saveState() // writes the migrated state
@@ -204,6 +207,23 @@ final class AppModel {
                 await MailActions.checkForNewMail()
                 await self?.refresh()
             }
+        }
+    }
+
+    private var lastCatchUp = Date.distantPast
+
+    /// Fetches and sorts right away: when you come to Sift, and when the Mac wakes.
+    /// Also ends the pause after a Claude error (often just Wi-Fi not back yet).
+    func catchUp(_ why: String) {
+        guard Date().timeIntervalSince(lastCatchUp) > 5 else { return }
+        lastCatchUp = Date()
+        claudeBackoffUntil = nil
+        Log.app.notice("catch up: \(why, privacy: .public)")
+        Task {
+            async let check: Void = MailActions.checkForNewMail()
+            await refresh() // what Mail already has, without waiting for the servers
+            await check
+            await refresh()
         }
     }
 
@@ -728,6 +748,12 @@ final class AppModel {
             act(on: [m], in: list, surface: surface) { unsubscribe($0[0]) }
         case .undo:
             undo()
+        case .newEmail:
+            if surface == .panel { closePanel?() }
+            newEmail()
+        case .reply, .replyAll, .forward:
+            guard surface == .window, let m = readerMaximized ? openMessage : selected.first else { return false }
+            compose(action == .reply ? .reply : action == .replyAll ? .replyAll : .forward, m)
         case .openInMail:
             guard let m = selected.first else { return false }
             openInMail(m)
@@ -785,6 +811,7 @@ final class AppModel {
 
     /// Opens the message in Mail.app (only for debugging Sift).
     func openInMail(_ m: MailMessage) {
+        if Demo.isOn { return }
         if let mid = m.messageID {
             MailLinks.open(messageID: mid)
         } else {
@@ -927,7 +954,84 @@ final class AppModel {
         }
     }
 
+    // MARK: Writing
+
+    private var myAddresses: Set<String> { Set(accounts.values.flatMap(\.emails)) }
+
+    /// Accounts you can send from.
+    var senders: [(accountID: String, name: String, address: String)] {
+        accounts.values.sorted { $0.name < $1.name }.flatMap { a in a.emails.map { (a.id, a.name, $0) } }
+    }
+
+    func newEmail(to: [Recipient] = []) {
+        let last = UserDefaults.standard.string(forKey: "lastSender")
+        guard let s = senders.first(where: { $0.address == last }) ?? senders.first else {
+            banner = Banner(text: accountsProblem ?? "Mail's accounts aren't loaded yet. Try again in a moment.", isError: true); return
+        }
+        composer.open(Draft(kind: .new, from: Recipient(address: s.address), accountID: s.accountID, to: to), original: nil)
+        showInWindow?()
+    }
+
+    /// Reply, reply all or forward, in the conversation's reader.
+    func compose(_ kind: Draft.Kind, _ m: MailMessage) {
+        Task {
+            let thread = await loadThread(m)
+            // Answer the newest email that isn't yours, wherever you are in the conversation.
+            let target = kind == .forward ? m : thread.last(where: { !$0.fromMe && !myAddresses.contains($0.senderAddress.lowercased()) }) ?? m
+            guard let account = accounts[target.accountID], let address = account.emails.first else {
+                banner = Banner(text: accountsProblem ?? "Mail's accounts aren't loaded yet. Try again in a moment.", isError: true); return
+            }
+            let full = await loadFullMessage(target)
+            if full == nil { banner = Banner(text: "Mail hasn't downloaded this email yet", isError: true); return }
+            let sender = Recipient(name: target.senderName, address: target.senderAddress)
+            // Send from the address it was written to, when the account has several.
+            let sentTo = Set((Recipient.parse(full?.to ?? "") + Recipient.parse(full?.cc ?? "")).map(\.id))
+            var d = Draft(kind: kind, from: Recipient(address: account.emails.first(where: { sentTo.contains($0) }) ?? address), accountID: account.id,
+                          subject: Draft.subject(target.subject, kind),
+                          source: .init(rowID: target.rowID, mailboxID: target.mailboxID, accountID: target.accountID, messageID: target.messageID,
+                                        conversationID: target.conversationID, from: sender, to: full?.to ?? "", subject: target.subject, date: target.date))
+            if kind != .forward {
+                (d.to, d.cc) = Draft.replyRecipients(from: sender, replyTo: full?.replyTo ?? "", to: full?.to ?? "", cc: full?.cc ?? "",
+                                                     fromMe: target.fromMe, all: kind == .replyAll, mine: myAddresses)
+            }
+            if openMessage.map({ $0.rowID != m.rowID && ($0.conversationID == 0 || $0.conversationID != m.conversationID) }) ?? true { read(m) }
+            composer.open(d, original: full)
+        }
+    }
+
+    func sendDraft() {
+        guard let d = composer.draft, !d.to.isEmpty || !d.cc.isEmpty || !d.bcc.isEmpty else {
+            banner = Banner(text: "Add someone to send it to", isError: true); return
+        }
+        if let bad = d.recipients.first(where: { !$0.isValid }) {
+            banner = Banner(text: "“\(bad.address)” isn't an email address", isError: true); return
+        }
+        guard !composer.isBusy else { banner = Banner(text: "Still sending the last one, one moment"); return }
+        if d.kind == .new { UserDefaults.standard.set(d.from.address, forKey: "lastSender") }
+        composer.send { [weak self] d, original in
+            guard let self else { return false }
+            do {
+                let path = d.source == nil ? [] : await mail.mailboxPath(d.source!.mailboxID)
+                try await MailSender.send(d, original: original, mailboxPath: path)
+                banner = Banner(text: "Sent")
+                Task {
+                    for delay in [2.0, 6, 20] { try? await Task.sleep(for: .seconds(delay)); await refresh() }
+                    if await MailSender.stuckInOutbox(subject: d.subject) {
+                        banner = Banner(text: "“\(d.subject)” is still in Mail's Outbox. It will go out when Mail can reach the server.", isError: true, seconds: 10)
+                    }
+                }
+                return true
+            } catch {
+                Log.app.error("send: \(error.localizedDescription, privacy: .public)")
+                banner = Banner(text: "Not sent: \(error.localizedDescription) Your draft is saved.", isError: true, seconds: 10)
+                return false
+            }
+        }
+        banner = Banner(text: "Sending…", canUndo: true, seconds: Composer.undoSeconds)
+    }
+
     func undo() {
+        if composer.undoSend() { banner = Banner(text: "Not sent"); showInWindow?(); return }
         guard let item = undoStack.popLast() else { banner = Banner(text: "Nothing to undo"); return }
         switch item {
         case .archived(let list):

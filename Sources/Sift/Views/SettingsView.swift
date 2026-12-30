@@ -1,9 +1,12 @@
+import ServiceManagement
 import SwiftUI
 
 struct SettingsView: View {
     @Bindable var model: AppModel
     @Environment(\.dismiss) private var dismiss
     @State private var tab = 0
+    @State private var startsAtLogin = SMAppService.mainApp.status == .enabled
+    @State private var loginProblem: String?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -93,8 +96,17 @@ struct SettingsView: View {
                     }
                 }
             }
+            Section("Background") {
+                Toggle("Start Sift when I log in", isOn: Binding(get: { startsAtLogin }, set: setStartsAtLogin))
+                Text(loginProblem ?? "Starts without a window. New mail is sorted whenever Sift is running and your Mac is awake.")
+                    .font(.caption).foregroundStyle(loginProblem == nil ? Color.secondary : .orange)
+            }
             Section("Notifications") {
-                Toggle("Notify me when Claude thinks I should know right away", isOn: $model.settings.notifications)
+                HStack {
+                    Toggle("Notify me when Claude thinks I should know right away", isOn: $model.settings.notifications)
+                    Spacer()
+                    Button("Send a Test") { Notifier.shared.postTest() }
+                }
                 Text("Which emails count is up to your instructions. Only new mail notifies, never old mail.")
                     .font(.caption).foregroundStyle(.secondary)
             }
@@ -136,6 +148,15 @@ struct SettingsView: View {
         .formStyle(.grouped)
     }
 
+    private func setStartsAtLogin(_ on: Bool) {
+        do {
+            if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
+            loginProblem = nil
+        } catch { loginProblem = error.localizedDescription }
+        startsAtLogin = SMAppService.mainApp.status == .enabled
+        if on, !startsAtLogin, loginProblem == nil { loginProblem = "Allow Sift in System Settings → General → Login Items." }
+    }
+
     // MARK: Appearance
 
     private var appearance: some View {
@@ -170,6 +191,11 @@ struct SettingsView: View {
                     }
                 }
             }
+            Section("Menu bar") {
+                Toggle("Show Sift in the menu bar", isOn: $model.settings.showMenuBarIcon)
+                Text("When hidden, Sift keeps running. Open it with \(openHint).")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             Section("Look") {
                 Picker("Appearance", selection: $model.settings.theme.appearance) {
                     Text("Dark").tag(ThemeSettings.Appearance.dark)
@@ -186,6 +212,12 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
+    }
+
+    /// "⌥M, ⇧⌥M or by opening the app again", with your own shortcuts.
+    private var openHint: String {
+        let keys = [ShortcutAction.quickPanel, .showWindow].compactMap { model.settings.binding(for: $0).combo?.displayString }
+        return keys.isEmpty ? "the app itself, from Applications" : keys.joined(separator: ", ") + " or by opening the app again"
     }
 
     // MARK: Rules

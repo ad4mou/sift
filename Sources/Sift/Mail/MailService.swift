@@ -55,7 +55,7 @@ actor MailService {
 
     /// `~/Library/Mail/V<n>` with the highest n that has an Envelope Index.
     func locateRoot() throws -> URL {
-        let mail = Self.home.appendingPathComponent("Library/Mail")
+        let mail = Demo.isOn ? Demo.mailFolder : Self.home.appendingPathComponent("Library/Mail")
         let names: [String]
         do {
             names = try FileManager.default.contentsOfDirectory(atPath: mail.path)
@@ -207,6 +207,8 @@ actor MailService {
         list = list.filter { seen.insert($0.messageID ?? "row\($0.rowID)").inserted }
         return list.isEmpty ? [fallback] : list
     }
+
+    func mailboxPath(_ id: Int64) -> [String] { mailboxes[id]?.path ?? [] }
 
     /// One message by its row id (for links from the assistant).
     func message(rowID: Int64) throws -> MailMessage? {
@@ -439,6 +441,7 @@ actor MailService {
     /// Mail shards files by the row id: row 1234567 → Data/4/3/2/1/Messages.
     /// If the guess misses, scan the mailbox folder once and remember it.
     private func emlxURL(rowID: Int64, mailboxID: Int64) -> URL? {
+        if Demo.isOn { return Demo.messageFile(rowID) }
         guard let mb = mailboxes[mailboxID], let mbox = mboxDirectory(mb) else { return nil }
         let fm = FileManager.default
         var shard = "Data"

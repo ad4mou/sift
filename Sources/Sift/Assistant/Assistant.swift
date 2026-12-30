@@ -134,14 +134,14 @@ final class Assistant {
         Today is \(Date().formatted(date: .complete, time: .omitted)). Their accounts: \(accounts.joined(separator: ", ")).
 
         How to work:
-        - Search first with a few distinctive words; if nothing comes back, try synonyms, the other language \
-        (they use English and French), the sender's domain (from), a date range, or body_contains.
+        - Search first with a few distinctive words; if nothing comes back, try synonyms, \(Demo.isOn ? "" : "any other language their mail is in, ")\
+        the sender's domain (from), a date range, or body_contains.
         - Read the most promising 1–3 messages before answering. Don't guess: say if you couldn't find it.
         - Keep answers short and concrete (the date, the number, the name).
         - Cite the emails you used as markdown links: [Subject](sift://message/ID), using the id from search_mail.
 
         When they want a SET of emails ("find/list/compile/show me all the emails about…"):
-        - Search broadly: several queries with synonyms, both languages, likely sender domains (from), sent_only for \
+        - Search broadly: several queries with synonyms, \(Demo.isOn ? "" : "every language their mail is in, ")likely sender domains (from), sent_only for \
         their own messages, date ranges; use limit 100. Judge relevance from sender, subject and preview; read a message \
         only when the preview isn't enough. Leave out what doesn't fit (e.g. verification codes, newsletters, ads) \
         unless they asked for it.

@@ -14,6 +14,8 @@ struct SiftSettings: Codable, Sendable, Hashable {
     var loadRemoteImages = false
     /// When you unsubscribe, also ask the sender to stop (RFC 8058 one-click, only when they support it).
     var unsubscribeOneClick = true
+    /// The tray icon with the unread count.
+    var showMenuBarIcon = true
     /// Bindings keyed by `ShortcutAction.rawValue`; missing ones use the defaults.
     var shortcuts: [String: ShortcutBinding] = [:]
     var theme = ThemeSettings()
@@ -39,6 +41,7 @@ struct SiftSettings: Codable, Sendable, Hashable {
         batchSize = try c.decodeIfPresent(Int.self, forKey: .batchSize) ?? d.batchSize
         loadRemoteImages = try c.decodeIfPresent(Bool.self, forKey: .loadRemoteImages) ?? d.loadRemoteImages
         unsubscribeOneClick = try c.decodeIfPresent(Bool.self, forKey: .unsubscribeOneClick) ?? d.unsubscribeOneClick
+        showMenuBarIcon = try c.decodeIfPresent(Bool.self, forKey: .showMenuBarIcon) ?? d.showMenuBarIcon
         shortcuts = try c.decodeIfPresent([String: ShortcutBinding].self, forKey: .shortcuts) ?? d.shortcuts
         theme = try c.decodeIfPresent(ThemeSettings.self, forKey: .theme) ?? d.theme
     }
@@ -76,6 +79,7 @@ struct SiftState: Codable, Sendable {
 /// Reads and writes Sift's files in Application Support.
 enum Store {
     static let directory: URL = {
+        if Demo.isOn { return Demo.prepare() }
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("Sift", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
@@ -142,21 +146,21 @@ enum Store {
     # What matters to me
 
     Plain English. Sift sends this to Claude with every batch of email.
+    Make it yours: names, projects, companies, what you don't care about.
 
     ## Important (show on Home) and notify me
-    - Grades, marks, exam results, and anything from my professors or course platforms about my courses
-    - Replies to my job and internship applications, interviews, recruiters I'm talking to
     - People replying in conversations I'm part of
     - Anything that needs an answer or action from me soon (deadlines, payments due, forms)
+    - Replies about things I applied for (jobs, courses, housing) and results I'm waiting for
     - Security alerts I didn't trigger
 
     ## Important, no need to notify
-    - University admin, visa, housing, bank, insurance, taxes
+    - Work or school admin, housing, bank, insurance, taxes
     - People I know writing to me
 
     ## Not important
     - Newsletters, digests, marketing, promotions, event ads
     - Receipts, shipping, verification codes, app notifications
-    - University-wide mass mailings and club newsletters
+    - Company-wide or school-wide mass mailings
     """
 }

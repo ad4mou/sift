@@ -46,6 +46,8 @@ struct ChatThreadView: View {
     let thread: [MailMessage]
     let bodies: [Int64: LoadedBody]
     let showOriginal: (MailMessage) -> Void
+    /// Little room (small window, assistant open): bubbles get all of it.
+    @State private var narrow = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -57,11 +59,13 @@ struct ChatThreadView: View {
                 let endsRun = next.map { !Self.sameRun(m, $0) || !Calendar.current.isDate(m.date, inSameDayAs: $0.date) } ?? true
                 if newDay { DayDivider(date: m.date).padding(.top, i == 0 ? 0 : 14) }
                 ChatRow(model: model, message: m, body: bodies[m.rowID], startsRun: startsRun, endsRun: endsRun,
-                        showOriginal: { showOriginal(m) })
+                        narrow: narrow, showOriginal: { showOriginal(m) })
                     .padding(.top, startsRun && !newDay ? 10 : 0)
                     .id(m.rowID)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .onGeometryChange(for: Bool.self) { $0.size.width < 380 } action: { narrow = $0 }
     }
 
     /// Same sender, within a few hours: shown as one run of bubbles.
@@ -102,14 +106,16 @@ private struct ChatRow: View {
     let body_: LoadedBody?
     let startsRun: Bool
     let endsRun: Bool
+    let narrow: Bool
     let showOriginal: () -> Void
 
-    init(model: AppModel, message: MailMessage, body: LoadedBody?, startsRun: Bool, endsRun: Bool, showOriginal: @escaping () -> Void) {
+    init(model: AppModel, message: MailMessage, body: LoadedBody?, startsRun: Bool, endsRun: Bool, narrow: Bool, showOriginal: @escaping () -> Void) {
         self.model = model
         self.message = message
         self.body_ = body
         self.startsRun = startsRun
         self.endsRun = endsRun
+        self.narrow = narrow
         self.showOriginal = showOriginal
     }
 
@@ -119,8 +125,8 @@ private struct ChatRow: View {
         let mine = message.fromMe
         HStack(alignment: .bottom, spacing: 8) {
             if mine {
-                Spacer(minLength: 80)
-            } else {
+                Spacer(minLength: narrow ? 14 : 80)
+            } else if !narrow {
                 // The avatar sits by the last bubble of a run, like Messages.
                 if endsRun { Avatar(name: message.senderName, address: message.senderAddress, size: avatarSize) }
                 else { Color.clear.frame(width: avatarSize, height: 1) }
@@ -132,7 +138,7 @@ private struct ChatRow: View {
                 }
                 Bubble(model: model, message: message, loaded: body_, mine: mine, showOriginal: showOriginal)
             }
-            if !mine { Spacer(minLength: 80) }
+            if !mine { Spacer(minLength: narrow ? 14 : 80) }
         }
     }
 }

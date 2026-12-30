@@ -46,7 +46,7 @@ enum SearchParser {
         return out
     }
 
-    /// "when is my exam?" reads like a question for the assistant.
+    /// "when is my flight?" reads like a question for the assistant.
     static func looksLikeQuestion(_ text: String) -> Bool {
         let t = text.trimmingCharacters(in: .whitespaces).lowercased()
         if t.hasSuffix("?") { return true }
@@ -88,6 +88,9 @@ struct Place: Identifiable {
             },
             Place(id: "settings", title: "Settings", symbol: "gearshape.fill", tint: .gray,
                   keywords: ["settings", "preferences", "shortcuts", "theme", "rules", "instructions"], hint: "⌘,") { $0.showSettings = true },
+            Place(id: "newEmail", title: "New Email", symbol: "square.and.pencil", tint: .blue,
+                  keywords: ["write", "compose", "email", "send"],
+                  hint: model.settings.binding(for: .newEmail).combo?.displayString) { $0.newEmail() },
             Place(id: "refresh", title: "Check for New Mail", symbol: "arrow.clockwise", tint: .gray,
                   keywords: ["refresh", "check", "sync", "new mail", "fetch"],
                   hint: model.settings.binding(for: .refresh).combo?.displayString) { m in Task { await m.refresh() } },

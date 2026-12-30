@@ -52,6 +52,7 @@ enum MailActions {
     static let archiveNames = ["Archive", "Archives", "[Gmail]/All Mail", "[Google Mail]/All Mail", "All Mail", "Archived", "Archiv", "Archivio", "Archivo", "Tous les messages"]
 
     static func accounts() async throws -> [AccountInfo] {
+        if Demo.isOn { return Demo.accounts }
         let out = try await runner.run("""
         tell application "Mail"
             set out to ""
@@ -76,6 +77,7 @@ enum MailActions {
 
     /// Asks Mail to fetch now (it otherwise follows its own schedule while hidden).
     static func checkForNewMail() async {
+        if Demo.isOn { return }
         _ = try? await runner.run("tell application \"Mail\" to check for new mail")
     }
 
@@ -89,6 +91,7 @@ enum MailActions {
     /// Applies `op` to messages of one account. Returns the keys that worked.
     @discardableResult
     static func perform(_ op: Operation, on messages: [MailMessage]) async throws -> Int {
+        if Demo.isOn { return Demo.perform(op, on: messages) }
         var done = 0
         for (account, group) in Dictionary(grouping: messages, by: \.accountID) {
             let out = try await runner.run(script(op, account: account, messages: group))
@@ -184,6 +187,7 @@ enum MailApp {
     static let bundleID = "com.apple.mail"
 
     static func launchHidden() {
+        if Demo.isOn { return }
         guard NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).isEmpty,
               let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) else { return }
         let config = NSWorkspace.OpenConfiguration()

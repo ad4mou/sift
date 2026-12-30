@@ -202,7 +202,7 @@ struct BannerOverlay: ViewModifier {
                         .padding(.bottom, bottom)
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                         .task(id: b.id) {
-                            try? await Task.sleep(for: .seconds(4))
+                            try? await Task.sleep(for: .seconds(b.seconds))
                             if model.banner?.id == b.id { model.banner = nil }
                         }
                 }

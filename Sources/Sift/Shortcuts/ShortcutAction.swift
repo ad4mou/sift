@@ -13,6 +13,8 @@ enum ShortcutAction: String, CaseIterable, Codable, Identifiable, Sendable {
     case archive, archiveAll, toggleFlag, toggleRead, markAllRead, toggleImportant
     case moveToWork, moveToSecurity, moveToInfo, moveToNoise
     case unsubscribe, undo, openInMail, cycleThreadView
+    // Writing
+    case newEmail, reply, replyAll, forward
 
     var id: String { rawValue }
 
@@ -20,6 +22,7 @@ enum ShortcutAction: String, CaseIterable, Codable, Identifiable, Sendable {
         case anywhere = "Anywhere"
         case navigation = "Navigation"
         case message = "Messages"
+        case writing = "Writing"
     }
 
     var group: Group {
@@ -27,6 +30,7 @@ enum ShortcutAction: String, CaseIterable, Codable, Identifiable, Sendable {
         case .quickPanel, .showWindow: .anywhere
         case .goHome, .goImportant, .goAll, .goWork, .goSecurity, .goInfo, .goNoise, .goUnsubscribed,
              .toggleSidebar, .toggleAssistant, .search, .refresh, .selectNext, .selectPrevious, .openMessage, .back: .navigation
+        case .newEmail, .reply, .replyAll, .forward: .writing
         default: .message
         }
     }
@@ -64,6 +68,10 @@ enum ShortcutAction: String, CaseIterable, Codable, Identifiable, Sendable {
         case .unsubscribe: "Unsubscribe"
         case .undo: "Undo"
         case .openInMail: "Open in Mail.app"
+        case .newEmail: "New Email"
+        case .reply: "Reply"
+        case .replyAll: "Reply All"
+        case .forward: "Forward"
         case .cycleThreadView: "Switch Conversation View (Chat / Clean / Original)"
         }
     }
@@ -103,7 +111,7 @@ extension ShortcutAction {
         .toggleSidebar: .init(combo: KeyCombo("b", command: true)),
         .toggleAssistant: .init(combo: KeyCombo("b", command: true, shift: true)),
         .search: .init(combo: KeyCombo("k", command: true)),
-        .refresh: .init(combo: KeyCombo("r", command: true)),
+        .refresh: .init(combo: KeyCombo("r", command: true, option: true)),
         .selectNext: .init(combo: KeyCombo("down")),
         .selectPrevious: .init(combo: KeyCombo("up")),
         .openMessage: .init(combo: KeyCombo("return")),
@@ -122,5 +130,10 @@ extension ShortcutAction {
         .undo: .init(combo: KeyCombo("z", command: true)),
         .openInMail: .init(combo: KeyCombo("o", command: true, shift: true)),
         .cycleThreadView: .init(combo: KeyCombo("v")),
+        // Same keys as Mail.
+        .newEmail: .init(combo: KeyCombo("n", command: true)),
+        .reply: .init(combo: KeyCombo("r", command: true)),
+        .replyAll: .init(combo: KeyCombo("r", command: true, shift: true)),
+        .forward: .init(combo: KeyCombo("f", command: true, shift: true)),
     ]
 }

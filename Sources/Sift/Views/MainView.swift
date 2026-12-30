@@ -43,6 +43,16 @@ struct MainView: View {
             }
         }
         .animation(.easeOut(duration: 0.12), value: model.isCommandBarVisible)
+        .overlay {
+            if model.composer.draft?.kind == .new {
+                ZStack {
+                    Color.black.opacity(0.35).ignoresSafeArea().onTapGesture { model.composer.close() }
+                    ComposerView(model: model).frame(maxWidth: 660).shadow(color: .black.opacity(0.4), radius: 30, y: 12).padding(30)
+                }
+                .transition(.opacity)
+            }
+        }
+        .animation(.easeOut(duration: 0.12), value: model.composer.draft?.kind == .new)
         .banners(model)
         .sheet(isPresented: $model.showSettings) {
             SettingsView(model: model).frame(width: 720, height: 740)
@@ -130,6 +140,8 @@ private struct Sidebar: View {
                     .help("Settings (⌘,)").keyboardShortcut(",")
                 Button { model.isAssistantVisible.toggle() } label: { Image(systemName: "sparkle.magnifyingglass") }
                     .help("Ask your mail (⌘⇧B)")
+                Button { model.newEmail() } label: { Image(systemName: "square.and.pencil") }
+                    .help("New email (\(model.settings.binding(for: .newEmail).combo?.displayString ?? ""))")
                 Spacer()
                 Button { Task { await model.refresh() } } label: { Image(systemName: "arrow.clockwise") }
                     .help("Check for new mail")
@@ -405,6 +417,10 @@ struct MessageMenu: View {
                 Button("Always Archive") { model.addRule(for: m, category: .noise, archive: true) }
             }
             Button("Unsubscribe") { model.unsubscribe(m) }
+            Divider()
+            Button("Reply") { model.compose(.reply, m) }
+            Button("Reply All") { model.compose(.replyAll, m) }
+            Button("Forward") { model.compose(.forward, m) }
             Divider()
             Button("Open in Mail.app") { model.openInMail(m) }
         }

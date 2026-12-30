@@ -14,6 +14,16 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         center.requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
     }
 
+    /// Settings → "Send a test": checks permission and how notifications look.
+    func postTest() {
+        let content = UNMutableNotificationContent()
+        content.title = "Sift"
+        content.subtitle = "Test notification"
+        content.body = "Important mail and verification codes show up like this."
+        content.sound = .default
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "sift-test-\(Date().timeIntervalSince1970)", content: content, trigger: nil))
+    }
+
     func post(_ m: MailMessage, decision: Decision, account: String) {
         let content = UNMutableNotificationContent()
         content.title = m.displaySender
@@ -47,6 +57,6 @@ enum MailLinks {
 
     @MainActor
     static func open(messageID: String) {
-        if let url = url(messageID: messageID) { NSWorkspace.shared.open(url) }
+        if !Demo.isOn, let url = url(messageID: messageID) { NSWorkspace.shared.open(url) }
     }
 }
